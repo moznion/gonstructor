@@ -23,7 +23,7 @@ jobs:
     - name: Do test
       run: make check-ci
     - name: golangci-lint
-      uses: golangci/golangci-lint-action@v9.3.0
+      uses: golangci/golangci-lint-action@v10.0.0
       with:
         version: latest
 
