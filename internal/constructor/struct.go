@@ -8,6 +8,10 @@ import (
 )
 
 func generateStructure(typeName string, keyValues []string, indentLevel int, returnValue bool) string {
+	if len(keyValues) == 0 {
+		return withConditionalPrefix(typeName+"{}", "&", !returnValue)
+	}
+
 	indent := g.BuildIndent(indentLevel)
 	nextIndent := g.BuildIndent(indentLevel + 1)
 
