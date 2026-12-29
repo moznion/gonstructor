@@ -59,3 +59,15 @@ type StructureWithGetterPrefix struct {
 	foo string
 	bar int
 }
+
+//go:generate sh -c "$(cd ./\"$(git rev-parse --show-cdup)\" || exit; pwd)/dist/gonstructor_test --type=Empty --constructorTypes=allArgs,builder"
+type Empty struct{}
+
+//go:generate sh -c "$(cd ./\"$(git rev-parse --show-cdup)\" || exit; pwd)/dist/gonstructor_test --type=AllIgnored --constructorTypes=allArgs,builder --returnValue --init initialize"
+type AllIgnored struct {
+	status string `gonstructor:"-"`
+}
+
+func (a *AllIgnored) initialize() {
+	a.status = "ok"
+}

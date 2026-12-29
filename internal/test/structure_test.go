@@ -159,3 +159,14 @@ func TestStructureWithGetterPrefix(t *testing.T) {
 	assert.EqualValues(t, "foo", got.CustomGetPrefixFoo())
 	assert.EqualValues(t, 123, got.CustomGetPrefixBar())
 }
+
+func TestEmpty(t *testing.T) {
+	assert.Equal(t, &Empty{}, NewEmpty())
+	assert.Equal(t, &Empty{}, NewEmptyBuilder().Build())
+}
+
+func TestAllIgnored(t *testing.T) {
+	want := AllIgnored{status: "ok"}
+	assert.Equal(t, want, NewAllIgnored())
+	assert.Equal(t, want, NewAllIgnoredBuilder().Build())
+}
