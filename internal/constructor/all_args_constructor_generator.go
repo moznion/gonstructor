@@ -23,17 +23,18 @@ type AllArgsConstructorGenerator struct {
 func (cg *AllArgsConstructorGenerator) Generate(indentLevel int) g.Statement {
 	funcSignature := g.NewFuncSignature(fmt.Sprintf("New%s", strcase.ToCamel(cg.TypeName)))
 
+	names := localNames(cg.Fields)
 	retStructureKeyValues := make([]string, 0)
 	for _, field := range cg.Fields {
 		if field.ShouldIgnore {
 			continue
 		}
 		funcSignature = funcSignature.AddParameters(
-			g.NewFuncParameter(toLowerCamel(field.FieldName), field.FieldType),
+			g.NewFuncParameter(names[field], field.FieldType),
 		)
 		retStructureKeyValues = append(
 			retStructureKeyValues,
-			fmt.Sprintf("%s: %s", field.FieldName, toLowerCamel(field.FieldName)),
+			fmt.Sprintf("%s: %s", field.FieldName, names[field]),
 		)
 	}
 

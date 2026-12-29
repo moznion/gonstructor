@@ -33,6 +33,7 @@ func (cg *BuilderGenerator) Generate(indentLevel int) g.Statement {
 
 	builderStruct := g.NewStruct(builderType)
 	fieldRegistererFunctions := make([]*g.Func, 0)
+	names := localNames(cg.Fields)
 	retStructureKeyValues := make([]string, 0)
 	for _, field := range cg.Fields {
 		if field.ShouldIgnore {
@@ -40,20 +41,20 @@ func (cg *BuilderGenerator) Generate(indentLevel int) g.Statement {
 		}
 
 		builderStruct = builderStruct.AddField(
-			toLowerCamel(field.FieldName),
+			names[field],
 			field.FieldType,
 		)
 
 		fieldRegistererFunctions = append(fieldRegistererFunctions, g.NewFunc(
 			g.NewFuncReceiver("b", "*"+builderType),
 			g.NewFuncSignature(withConditionalPrefix(strcase.ToCamel(field.FieldName), cg.SetterPrefix, cg.SetterPrefix != "")).
-				AddParameters(g.NewFuncParameter(toLowerCamel(field.FieldName), field.FieldType)).
+				AddParameters(g.NewFuncParameter(names[field], field.FieldType)).
 				AddReturnTypes("*"+builderType),
-			g.NewRawStatement(fmt.Sprintf("b.%s = %s", toLowerCamel(field.FieldName), toLowerCamel(field.FieldName))),
+			g.NewRawStatement(fmt.Sprintf("b.%s = %s", names[field], names[field])),
 			g.NewReturnStatement("b"),
 		))
 
-		retStructureKeyValues = append(retStructureKeyValues, fmt.Sprintf("%s: b.%s", field.FieldName, toLowerCamel(field.FieldName)))
+		retStructureKeyValues = append(retStructureKeyValues, fmt.Sprintf("%s: b.%s", field.FieldName, names[field]))
 	}
 
 	buildResult := generateStructure(cg.TypeName, retStructureKeyValues, indentLevel+1, cg.ReturnValue)
